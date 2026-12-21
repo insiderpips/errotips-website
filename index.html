@@ -223,7 +223,9 @@
 
   /* tiles */
   .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .tiles .tile { grid-column: span 2; }
+  .tiles .tile:nth-child(n+4) { grid-column: span 3; }
   .tile { position: relative; overflow: hidden; border-radius: 24px; padding: 1.7rem; transition: transform .5s var(--ease), box-shadow .5s; }
   .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(280px circle at var(--x, 50%) var(--y, 0%), rgba(43,108,255,.2), transparent 62%); opacity: 0; transition: opacity .35s; pointer-events: none; }
   .tile:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 #fff, 0 34px 70px -28px rgba(21,88,230,.5); }
@@ -277,7 +279,10 @@
     .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-top: 6.5rem; gap: 2.5rem; }
     .visual { width: min(86%, 460px); }
     .chip.a { left: -4%; } .chip.b { left: -6%; } .chip.c { right: -4%; }
-    .story-grid, .tiles { grid-template-columns: 1fr 1fr; }
+    .story-grid { grid-template-columns: 1fr 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tiles .tile, .tiles .tile:nth-child(n+4) { grid-column: auto; }
+    .tiles .tile:last-child { grid-column: 1 / -1; }
     .story-grid { grid-template-columns: 1fr; }
     .story-grid .sticky { position: static; }
     .scroll-cue { display: none; }
@@ -285,6 +290,7 @@
   @media (max-width: 620px) {
     .wrap { width: calc(100% - 2.2rem); }
     .tiles { grid-template-columns: 1fr; }
+    .tiles .tile:last-child { grid-column: auto; }
     .nav-links a:not(.btn) { display: none; }
     .actions .btn { flex: 1 1 100%; }
     .chip { padding: .65rem .85rem; border-radius: 15px; }
@@ -361,8 +367,8 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <div class="group mono"><span>Market structure</span><span>Liquidity</span><span>Risk management</span><span>Discipline over intuition</span><span>Trading journal</span><span>Live sessions</span></div>
-        <div class="group mono"><span>Market structure</span><span>Liquidity</span><span>Risk management</span><span>Discipline over intuition</span><span>Trading journal</span><span>Live sessions</span></div>
+        <div class="group mono"><span>Market structure</span><span>Liquidity</span><span>Risk management</span><span>Discipline over intuition</span><span>Trading journal</span></div>
+        <div class="group mono"><span>Market structure</span><span>Liquidity</span><span>Risk management</span><span>Discipline over intuition</span><span>Trading journal</span></div>
       </div>
     </div>
 
@@ -397,7 +403,6 @@
           <article class="tile glass reveal" style="--d:.16s"><span class="idx mono">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Risk management</h3><p>Protect the account before you chase the trade.</p></article>
           <article class="tile glass reveal" style="--d:0s"><span class="idx mono">04</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>Discipline over intuition</h3><p>Rules you follow even when emotions say otherwise.</p></article>
           <article class="tile glass reveal" style="--d:.08s"><span class="idx mono">05</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Trading journal</h3><p>Review every trade. Learn from every one.</p></article>
-          <article class="tile glass reveal" style="--d:.16s"><span class="idx mono">06</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></svg></div><h3>Live sessions</h3><p>Trade alongside the group, in real time.</p></article>
         </div>
         <div class="pills reveal"><span class="glass mono">Recorded lessons</span><span class="glass mono">Real homework on live charts</span><span class="glass mono">Honest feedback</span></div>
       </div>
